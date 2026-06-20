@@ -1,5 +1,15 @@
 'use strict'
 
+const pageTitle = document.getElementsByTagName('h1')[0];
+const handlerBtns = document.getElementsByClassName('handler_btn');
+const plusBtn = document.querySelector('.screen-btn');
+const persentItems = document.querySelectorAll('.other-items.percent');
+const numberItems = document.querySelectorAll('.other-items.number');
+const rangeRollbackInput = document.querySelector('.rollback input[type=range]');
+const rangeValueRollbackSpan = document.querySelector('.rollback span.range-value');
+const totalInputs = Array.from(document.getElementsByClassName('total-input'));
+let screenBlocks = document.querySelectorAll('.screen');
+
 const appData = {
     title: '',
     screens: [],
@@ -133,4 +143,4 @@ const appData = {
 
 }
 
-appData.start();
+//appData.start();
