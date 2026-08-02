@@ -23,6 +23,7 @@ const resetBtn = handlerBtns[1];
 const appData = {
     title: '',
     screens: [],
+    countScreens: 0,
     screenPrice: 0,
     rollback: 0,
     adaptive: true,
@@ -76,6 +77,7 @@ const appData = {
         totalCountOther.value = appData.servicePricesPersent + appData.servicePricesNumber;
         fullTotalCount.value = appData.fullPrice;
         totalCountRollback.value = appData.servicePercentPrice;
+        totalCount.value = appData.countScreens;
 
     },
     addScreens: function () {
@@ -88,7 +90,8 @@ const appData = {
             appData.screens.push({
                 id: index,
                 name: selectName,
-                price: +select.value * +input.value
+                count: +input.value,
+                price: +select.value * +input.value,
             })
         })
 
@@ -159,6 +162,7 @@ const appData = {
     addPrices: function () {
 
         appData.screenPrice += appData.screens.reduce((sum, screen) => sum + Number(screen.price), 0);
+        appData.countScreens = appData.screens.reduce((totalCounter, screensCount) => totalCounter + screensCount.count, 0);
 
         for (let key in appData.servicesNumber) {
             appData.servicePricesNumber += appData.servicesNumber[key]
@@ -172,12 +176,6 @@ const appData = {
 
         appData.servicePercentPrice = Math.ceil(appData.fullPrice - appData.fullPrice * (appData.rollback / 100));
     },
-    // return total price considering the rollback
-    // getServicePercentPrices: function (totalPrice, rollbackPercent) {
-    //     // appData.getServicePercentPrices(appData.fullPrice, appData.rollback);
-    //     appData.servicePercentPrice = Math.ceil(totalPrice - totalPrice * (rollbackPercent / 100));
-    // },
-    // return massege with discount for customer
     getRollbackMessage: function (price) {
         switch (true) {
             case price >= 30_000:
