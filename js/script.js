@@ -20,6 +20,8 @@ const handlerBtns = document.getElementsByClassName('handler_btn');
 const startBtn = handlerBtns[0];
 const resetBtn = handlerBtns[1];
 
+let isCalculated = false;
+
 const appData = {
     title: '',
     screens: [],
@@ -61,6 +63,7 @@ const appData = {
             appData.addPrices();
 
             appData.showResult();
+            isCalculated = true;
         } else {
             alert('Заполните все поля!');
         }
@@ -146,6 +149,9 @@ const appData = {
 
     addRollbackValue: function () {
         appData.rollback = +rangeRollbackInput.value;
+        if (isCalculated) {
+            totalCountRollback.value = Math.ceil(appData.fullPrice - appData.fullPrice * (appData.rollback / 100));
+        }
     },
 
     showRollbackSpan: function () {
@@ -153,11 +159,13 @@ const appData = {
 
     },
 
+
     getRollback: function () {
         rangeRollbackInput.addEventListener('change', appData.addRollbackValue);
         rangeRollbackInput.addEventListener('input', appData.showRollbackSpan);
 
     },
+
 
     addPrices: function () {
 
