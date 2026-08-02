@@ -52,15 +52,23 @@ const appData = {
     },
 
     start: function () {
-        appData.addScreens();
-        appData.addServices();
-        appData.addPrices();
+        console.log(appData.checkScreens());
+        if (appData.checkScreens()) {
+            appData.addScreens();
+            appData.addServices();
+            appData.addPrices();
+
+            appData.showResult();
+        } else {
+            alert('Заполните все поля!');
+        }
+
         // appData.getFullPrice(appData.screenPrice, appData.allServicePrices);
         // appData.getServicePercentPrices(appData.fullPrice, appData.rollback);
 
         // appData.logger();
-        console.log(appData);
-        appData.showResult();
+        // console.log(appData);
+
     },
     showResult: function () {
         total.value = appData.screenPrice;
@@ -82,6 +90,24 @@ const appData = {
         })
 
         console.log(appData.screens);
+    },
+
+    checkScreens: function () {
+        screens = document.querySelectorAll('.screen');
+        let isValid = true;
+        screens.forEach(function (screen, index) {
+            const select = screen.querySelector('select');
+            const input = screen.querySelector('input');
+
+            if (select.options[0].selected === true) {
+                isValid = false;
+            }
+            if (!appData.isNumber(input.value)) {
+                isValid = false;
+            }
+
+        })
+        return isValid;
     },
 
     addServices: function () {
