@@ -176,22 +176,6 @@ const appData = {
 
         appData.servicePercentPrice = Math.ceil(appData.fullPrice - appData.fullPrice * (appData.rollback / 100));
     },
-    getRollbackMessage: function (price) {
-        switch (true) {
-            case price >= 30_000:
-                return "Даем скидку в 10%";
-                break;
-            case price >= 15_000 && fullPrice < 30_000:
-                return "Даем скидку в 5%";
-                break;
-            case price >= 0 && fullPrice < 15_000:
-                return "Скидка не предусмотрена";
-                break;
-            default:
-                return "Что то пошло не так";
-                break;
-        }
-    },
 
     logger: function () {
         // for (let key in appData) {
