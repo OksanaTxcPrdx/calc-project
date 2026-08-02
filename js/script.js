@@ -24,7 +24,7 @@ const appData = {
     title: '',
     screens: [],
     screenPrice: 0,
-    rollback: 10,
+    rollback: 0,
     adaptive: true,
     servicesPercent: {},
     servicesNumber: {},
@@ -43,6 +43,7 @@ const appData = {
 
     init: function () {
         appData.addTitle();
+        appData.getRollback();
         startBtn.addEventListener('click', appData.start);
         plusBtn.addEventListener('click', appData.addScreenBlock);
     },
@@ -74,6 +75,8 @@ const appData = {
         total.value = appData.screenPrice;
         totalCountOther.value = appData.servicePricesPersent + appData.servicePricesNumber;
         fullTotalCount.value = appData.fullPrice;
+        totalCountRollback.value = appData.servicePercentPrice;
+
     },
     addScreens: function () {
         screens = document.querySelectorAll('.screen');
@@ -137,6 +140,22 @@ const appData = {
 
         screens[screens.length - 1].after(cloneScreen);
     },
+
+    addRollbackValue: function () {
+        appData.rollback = +rangeRollbackInput.value;
+    },
+
+    showRollbackSpan: function () {
+        rangeValueRollbackSpan.textContent = `${rangeRollbackInput.value}%`
+
+    },
+
+    getRollback: function () {
+        rangeRollbackInput.addEventListener('change', appData.addRollbackValue);
+        rangeRollbackInput.addEventListener('input', appData.showRollbackSpan);
+
+    },
+
     addPrices: function () {
 
         appData.screenPrice += appData.screens.reduce((sum, screen) => sum + Number(screen.price), 0);
@@ -150,11 +169,14 @@ const appData = {
         }
 
         appData.fullPrice = appData.screenPrice + appData.servicePricesPersent + appData.servicePricesNumber;
+
+        appData.servicePercentPrice = Math.ceil(appData.fullPrice - appData.fullPrice * (appData.rollback / 100));
     },
     // return total price considering the rollback
-    getServicePercentPrices: function (totalPrice, rollbackPercent) {
-        appData.servicePercentPrice = Math.ceil(totalPrice - totalPrice * (rollbackPercent / 100));
-    },
+    // getServicePercentPrices: function (totalPrice, rollbackPercent) {
+    //     // appData.getServicePercentPrices(appData.fullPrice, appData.rollback);
+    //     appData.servicePercentPrice = Math.ceil(totalPrice - totalPrice * (rollbackPercent / 100));
+    // },
     // return massege with discount for customer
     getRollbackMessage: function (price) {
         switch (true) {
