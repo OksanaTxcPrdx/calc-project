@@ -65,8 +65,18 @@ const appData = {
         } else {
             alert('Заполните все поля!');
         }
-        // appData.logger();
-        // console.log(appData);
+
+        const inputs = document.querySelectorAll('input[type=text]');
+        const selects = document.querySelectorAll('select[name=views-select]');
+        inputs.forEach(input => {
+            input.disabled = true;
+        })
+        selects.forEach(select => {
+            select.disabled = true;
+        })
+
+        startBtn.style.display = 'none';
+        resetBtn.style.display = '';
 
     },
     showResult: function () {
