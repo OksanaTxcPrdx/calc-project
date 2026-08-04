@@ -40,13 +40,13 @@ const appData = {
         return !isNaN(parseFloat(num)) && isFinite(num);
     },
 
-    isString: function (str) {
-        return str.trim() !== '' && !appData.isNumber(str);
-    },
+    // isString: function (str) {
+    //     return str.trim() !== '' && !appData.isNumber(str);
+    // },
 
     init: function () {
-        appData.addTitle();
-        appData.getRollback();
+        this.addTitle();
+        this.getRollback();
         startBtn.addEventListener('click', appData.start);
         plusBtn.addEventListener('click', appData.addScreenBlock);
     },
@@ -54,9 +54,7 @@ const appData = {
     addTitle: function () {
         document.title = pageTitle.textContent;
     },
-
     start: function () {
-        //console.log(appData.checkScreens());
         if (appData.checkScreens()) {
             appData.addScreens();
             appData.addServices();
@@ -67,20 +65,16 @@ const appData = {
         } else {
             alert('Заполните все поля!');
         }
-
-        // appData.getFullPrice(appData.screenPrice, appData.allServicePrices);
-        // appData.getServicePercentPrices(appData.fullPrice, appData.rollback);
-
         // appData.logger();
         // console.log(appData);
 
     },
     showResult: function () {
-        total.value = appData.screenPrice;
-        totalCountOther.value = appData.servicePricesPersent + appData.servicePricesNumber;
-        fullTotalCount.value = appData.fullPrice;
-        totalCountRollback.value = appData.servicePercentPrice;
-        totalCount.value = appData.countScreens;
+        total.value = this.screenPrice;
+        totalCountOther.value = this.servicePricesPersent + this.servicePricesNumber;
+        fullTotalCount.value = this.fullPrice;
+        totalCountRollback.value = this.servicePercentPrice;
+        totalCount.value = this.countScreens;
 
     },
 
@@ -126,7 +120,7 @@ const appData = {
             const input = item.querySelector('input[type=text]');
 
             if (check.checked) {
-                appData.servicesPercent[label.textContent] = +input.value;
+                this.servicesPercent[label.textContent] = +input.value;
             }
         })
 
@@ -136,7 +130,7 @@ const appData = {
             const input = item.querySelector('input[type=text]');
 
             if (check.checked) {
-                appData.servicesNumber[label.textContent] = +input.value;
+                this.servicesNumber[label.textContent] = +input.value;
             }
         })
 
@@ -168,29 +162,29 @@ const appData = {
 
     addPrices: function () {
 
-        appData.screenPrice += appData.screens.reduce((sum, screen) => sum + Number(screen.price), 0);
-        appData.countScreens = appData.screens.reduce((totalCounter, screensCount) => totalCounter + screensCount.count, 0);
+        this.screenPrice += this.screens.reduce((sum, screen) => sum + Number(screen.price), 0);
+        this.countScreens = this.screens.reduce((totalCounter, screensCount) => totalCounter + screensCount.count, 0);
 
-        for (let key in appData.servicesNumber) {
-            appData.servicePricesNumber += appData.servicesNumber[key]
+        for (let key in this.servicesNumber) {
+            this.servicePricesNumber += this.servicesNumber[key]
         }
 
-        for (let key in appData.servicesPercent) {
-            appData.servicePricesPersent += appData.screenPrice * (appData.servicesPercent[key] / 100)
+        for (let key in this.servicesPercent) {
+            this.servicePricesPersent += this.screenPrice * (this.servicesPercent[key] / 100)
         }
 
-        appData.fullPrice = appData.screenPrice + appData.servicePricesPersent + appData.servicePricesNumber;
+        this.fullPrice = this.screenPrice + this.servicePricesPersent + this.servicePricesNumber;
 
-        appData.servicePercentPrice = Math.ceil(appData.fullPrice - appData.fullPrice * (appData.rollback / 100));
+        this.servicePercentPrice = Math.ceil(this.fullPrice - this.fullPrice * (this.rollback / 100));
     },
 
     logger: function () {
         // for (let key in appData) {
         //     console.log(key);
         // }
-        console.log(appData.fullPrice);
-        console.log(appData.servicePercentPrice);
-        console.log(appData.screens);
+        console.log(this.fullPrice);
+        console.log(this.servicePercentPrice);
+        console.log(this.screens);
 
     },
 
