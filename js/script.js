@@ -56,7 +56,7 @@ const appData = {
     },
 
     start: function () {
-        console.log(appData.checkScreens());
+        //console.log(appData.checkScreens());
         if (appData.checkScreens()) {
             appData.addScreens();
             appData.addServices();
@@ -83,9 +83,10 @@ const appData = {
         totalCount.value = appData.countScreens;
 
     },
+
     addScreens: function () {
         screens = document.querySelectorAll('.screen');
-        screens.forEach(function (screen, index) {
+        screens.forEach((screen, index) => {
             const select = screen.querySelector('select');
             const input = screen.querySelector('input');
             const selectName = select.options[select.selectedIndex].textContent;
@@ -98,13 +99,13 @@ const appData = {
             })
         })
 
-        console.log(appData.screens);
+        //console.log(appData.screens);
     },
 
     checkScreens: function () {
         screens = document.querySelectorAll('.screen');
         let isValid = true;
-        screens.forEach(function (screen, index) {
+        screens.forEach((screen, index) => {
             const select = screen.querySelector('select');
             const input = screen.querySelector('input');
 
@@ -114,13 +115,12 @@ const appData = {
             if (!appData.isNumber(input.value)) {
                 isValid = false;
             }
-
         })
         return isValid;
     },
 
     addServices: function () {
-        otherItemsPercent.forEach(function (item) {
+        otherItemsPercent.forEach(item => {
             const check = item.querySelector('input[type=checkbox]');
             const label = item.querySelector('label');
             const input = item.querySelector('input[type=text]');
@@ -130,7 +130,7 @@ const appData = {
             }
         })
 
-        otherItemsNumber.forEach(function (item) {
+        otherItemsNumber.forEach(item => {
             const check = item.querySelector('input[type=checkbox]');
             const label = item.querySelector('label');
             const input = item.querySelector('input[type=text]');
@@ -156,7 +156,6 @@ const appData = {
 
     showRollbackSpan: function () {
         rangeValueRollbackSpan.textContent = `${rangeRollbackInput.value}%`
-
     },
 
 
@@ -189,7 +188,6 @@ const appData = {
         // for (let key in appData) {
         //     console.log(key);
         // }
-
         console.log(appData.fullPrice);
         console.log(appData.servicePercentPrice);
         console.log(appData.screens);
