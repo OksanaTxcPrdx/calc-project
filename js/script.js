@@ -49,6 +49,7 @@ const appData = {
         this.getRollback();
         startBtn.addEventListener('click', appData.start);
         plusBtn.addEventListener('click', appData.addScreenBlock);
+        resetBtn.addEventListener('click', appData.reset);
     },
 
     addTitle: function () {
@@ -59,26 +60,77 @@ const appData = {
             appData.addScreens();
             appData.addServices();
             appData.addPrices();
-
             appData.showResult();
             isCalculated = true;
+
+            const inputs = document.querySelectorAll('input[type=text]');
+            const selects = document.querySelectorAll('select[name=views-select]');
+            plusBtn.disabled = true;
+            inputs.forEach(input => {
+                input.disabled = true;
+            })
+            selects.forEach(select => {
+                select.disabled = true;
+            })
+
+            startBtn.style.display = 'none';
+            resetBtn.style.display = '';
         } else {
             alert('Заполните все поля!');
         }
+    },
 
-        const inputs = document.querySelectorAll('input[type=text]');
-        const selects = document.querySelectorAll('select[name=views-select]');
-        inputs.forEach(input => {
-            input.disabled = true;
-        })
-        selects.forEach(select => {
-            select.disabled = true;
-        })
+    reset: function () {
+        screens = document.querySelectorAll('.screen');
 
-        startBtn.style.display = 'none';
-        resetBtn.style.display = '';
+        for (let i = 1; i < screens.length; i++) {
+            screens[i].remove();
+        }
+        //console.log(screens);
+
+        const select = screens[0].querySelector('select');
+        const input = screens[0].querySelector('input');
+        select.disabled = false;
+        select.options[0].selected = true;
+
+        input.disabled = false;
+        input.value = '';
+
+        plusBtn.disabled = false;
+
+        otherItemsPercent.forEach(item => {
+            const chkPersent = item.querySelector('input[type=checkbox]');
+            chkPersent.checked = false;
+        })
+        otherItemsNumber.forEach(item => {
+            const chkNumber = item.querySelector('input[type=checkbox]');
+            chkNumber.checked = false;
+        })
+        rangeRollbackInput.value = 0;
+        rangeValueRollbackSpan.textContent = '0%'
+
+
+        totalInputs.forEach(input => input.value = '0');
+
+        appData.title = '';
+        appData.screens = [];
+        appData.countScreens = 0;
+        appData.screenPrice = 0;
+        appData.rollback = 0;
+        appData.adaptive = true;
+        appData.servicesPercent = {};
+        appData.servicesNumber = {};
+        appData.servicePricesPersent = 0;
+        appData.servicePricesNumber = 0;
+        appData.fullPrice = 0;
+        appData.servicePercentPrice = 0;
+        console.log(appData)
+        startBtn.style.display = '';
+        resetBtn.style.display = 'none';
+        isCalculated = false;
 
     },
+
     showResult: function () {
         total.value = this.screenPrice;
         totalCountOther.value = this.servicePricesPersent + this.servicePricesNumber;
@@ -146,6 +198,7 @@ const appData = {
 
     },
     addScreenBlock: function () {
+        screens = document.querySelectorAll('.screen');
         const cloneScreen = screens[0].cloneNode(true);
 
         screens[screens.length - 1].after(cloneScreen);
